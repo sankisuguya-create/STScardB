@@ -1,12 +1,12 @@
-// src を1枚の dist/index.html にまとめ、gas/Code.gs を dist/ に写す。
-// node scripts/build.mjs  /  --check で dist が最新かを確かめる
+// src を1枚の gas/index.html にまとめ、src/Code.gs を gas/ に写す（gas/ の中身を全部貼る）。
+// node scripts/build.mjs  /  --check で gas/ が最新かを確かめる
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const r = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const js = ['src/data.js', 'src/engine.js', 'src/platform.js', 'src/sprites.js', 'src/illust.js', 'src/ui.js'].map(r).join('\n').replace(/<\/script/gi, '<\\/script');
 const html = r('src/index.template.html').replace('/*@@STYLE@@*/', () => r('src/style.css')).replace('/*@@SCRIPT@@*/', () => js);
 import { createRequire } from 'node:module';
 const D = createRequire(import.meta.url)('../src/data.js');
-const out = { 'dist/index.html': html, 'dist/Code.gs': r('gas/Code.gs'), 'docs/content.md': contentMd(D) };
+const out = { 'gas/index.html': html, 'gas/Code.gs': r('src/Code.gs'), 'docs/content.md': contentMd(D) };
 const check = process.argv.includes('--check');
 let stale = 0;
 for (const [p, body] of Object.entries(out)) {
@@ -15,7 +15,7 @@ for (const [p, body] of Object.entries(out)) {
   else writeFileSync(url, body);
 }
 if (check && stale) process.exit(1);
-console.log(check ? 'dist は最新' : 'dist を生成した');
+console.log(check ? 'gas/ は最新' : 'gas/ を生成した');
 
 // 担任の確認用：data.js の文面を一覧にする
 function contentMd(D) {

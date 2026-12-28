@@ -161,7 +161,7 @@ StS の開発元も、プレイの記録を数値で見てバランスを決め�
 - `src/engine.js`：規則。乱数はシード付きで、状態の中に持つ
 - `src/platform.js`：保存先の切り替え（GASならUserProperties、それ以外ならlocalStorage）
 - `src/ui.js`：画面
-- `scripts/build.mjs`：`dist/index.html` 1枚と `docs/content.md` を生成する
+- `scripts/build.mjs`：`gas/index.html` 1枚と `gas/Code.gs`（`src/Code.gs` の写し）と `docs/content.md` を生成する
 - 戦いの途中は保存しない。再開するとその段の頭（マップ）から始まる
 - UserProperties は1つの値が9KBまでなので、2500字ずつに分けて保存する（`tests/gas.test.cjs`）
 - カードを使うのは、同じカードを2回タップした時（1回目で選択、2回目で使用）。誤タップで元気を失わないため
