@@ -14,7 +14,7 @@ function sandbox() {
   };
   const ctx = { PropertiesService: { getUserProperties: () => props }, LockService: { getUserLock: () => ({ waitLock() {}, releaseLock() {} }) }, store };
   vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(__dirname + '/../gas/Code.gs', 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(__dirname + '/../src/Code.gs', 'utf8'), ctx);
   return ctx;
 }
 

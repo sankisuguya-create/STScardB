@@ -1,4 +1,4 @@
-// 画面の通しプレイ：1366×768・タッチで dist/index.html を最後まで遊び、各画面を撮る
+// 画面の通しプレイ：1366×768・タッチで gas/index.html を最後まで遊び、各画面を撮る
 // node tests/ui.cjs [出力先]
 'use strict';
 const { chromium } = require(process.env.PW_PATH || 'playwright');
@@ -13,7 +13,7 @@ const fs = require('node:fs');
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
-  await page.goto('file://' + path.join(__dirname, '..', 'dist', 'index.html') + '?mode=1');
+  await page.goto('file://' + path.join(__dirname, '..', 'gas', 'index.html') + '?mode=1');
   const shot = {};
   async function snap(name) { if (!shot[name]) { shot[name] = 1; await page.screenshot({ path: path.join(out, name + '.png') }); } }
   await snap('00-title');
